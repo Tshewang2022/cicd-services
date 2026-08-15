@@ -1,0 +1,9 @@
+name: CI
+
+on: 
+  pull-request:
+    branches: [main]
+
+jobs:
+  build: 
+    uses: ./.github/workflows/_build.yml

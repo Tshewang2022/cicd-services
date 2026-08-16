@@ -2,14 +2,14 @@ name: workflow
 
 on:
   push:
-    branches: [main]
+    branches: [feature/main]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/v@3d3c42e5aac5ba805825da76410c181273ba90b1 #v 7.0.1
       # - uses: actions/setup-node@v4
         # with:
           # cache:'npm' 
@@ -25,6 +25,7 @@ jobs:
         uses: ./.github/actions/build-astro
         
   deploy:
+    environment: production
     runs-on: ubuntu-latest
     needs: build
     steps:
